@@ -6,7 +6,7 @@ class Auth extends CI_Controller {
 		$data['title'] = 'Авторизация';
 		$this->load->view('temp/header.php', $data);
 		if($this->session->userdata('id_role') == 1){
-			redirect('guest/index');
+			redirect('client/index');
 		}
 		else if($this->session->userdata('id_role') == 2){
 			redirect('guest/index');
@@ -43,7 +43,27 @@ class Auth extends CI_Controller {
 					'id_role' => $user['id_role']
 				);
 				$this->session->set_userdata($user);
-				redirect('guest/index');
+				if($this->session->userdata('id_role') == 1){
+					redirect('client/client_main');
+				}
+				else if($this->session->userdata('id_role') == 2){
+					redirect('officiant/hall');
+				}
+				else if($this->session->userdata('id_role') == 3){
+					redirect('orders/ord_cook');
+				}
+				else if($this->session->userdata('id_role') == 4){
+					redirect('orders/ord_menu');
+				}
+				else if($this->session->userdata('id_role') == 5){
+					redirect('accountant/report');
+				}
+				else if($this->session->userdata('id_role') == 6){
+					redirect('director/report');
+				}
+				else {
+					redirect('guest/index');
+				}
 			}
 			
 		}
